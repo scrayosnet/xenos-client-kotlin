@@ -7,7 +7,7 @@ protobuf = "4.35.0"
 protoc-java = "1.86.0"
 protoc-kotlin = "1.5.0"
 kotlin-coroutines = "1.11.0"
-slf4j = "2.0.18"
+slf4j = "2.0.20"
 log4j = "2.26.1"
 testcontainers = "2.0.5"
 # transitive dependencies that are only raised through constraints, to leave their vulnerable versions behind
