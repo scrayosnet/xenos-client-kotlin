@@ -1,3 +1,12 @@
+pluginManagement {
+    repositories {
+        // maven central rate-limits the shared ips of renovate, so plugins come from google's mirror of it first
+        maven("https://maven-central.storage-download.googleapis.com/maven2/")
+        gradlePluginPortal()
+        mavenCentral()
+    }
+}
+
 rootProject.name = "xenos-client"
 
 buildCache {
