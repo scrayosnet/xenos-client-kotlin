@@ -1,6 +1,7 @@
 # This is a Gradle generated file for dependency locking.
 # Manual edits can break the build and are not advised.
 # This file is expected to be part of source control.
+# To regenerate this file, run: ./gradlew :dependencies --write-locks
 biz.aQute.bnd:biz.aQute.bnd.annotation:7.1.0=testCompileClasspath
 ch.qos.logback:logback-classic:1.6.10=ktlint
 ch.qos.logback:logback-core:1.6.10=ktlint
@@ -194,7 +195,7 @@ org.jetbrains:annotations:13.0=kotlinAbiValidationCompatClasspath,kotlinBuildToo
 org.jetbrains:annotations:23.0.0=compileClasspath,compileProtoPath,dokkaHtmlGeneratorRuntimeResolver~internal,runtimeClasspath,testCompileClasspath,testCompileProtoPath,testRuntimeClasspath
 org.jetbrains:markdown-jvm:0.7.3=dokkaHtmlGeneratorRuntimeResolver~internal
 org.jetbrains:markdown:0.7.3=dokkaHtmlGeneratorRuntimeResolver~internal
-org.jsoup:jsoup:1.23.2=dokkaHtmlGeneratorRuntimeResolver~internal
+org.jsoup:jsoup:1.24.1=dokkaHtmlGeneratorRuntimeResolver~internal
 org.jspecify:jspecify:1.0.1=compileClasspath,compileProtoPath,runtimeClasspath,testCompileClasspath,testCompileProtoPath,testRuntimeClasspath
 org.junit.jupiter:junit-jupiter-api:6.1.0=testCompileClasspath,testCompileProtoPath,testRuntimeClasspath
 org.junit.jupiter:junit-jupiter-engine:6.1.0=testCompileProtoPath,testRuntimeClasspath
@@ -212,8 +213,8 @@ org.osgi:org.osgi.resource:1.0.0=testCompileClasspath
 org.osgi:org.osgi.service.serviceloader:1.0.0=testCompileClasspath
 org.rnorth.duct-tape:duct-tape:1.0.8=testCompileClasspath,testCompileProtoPath,testRuntimeClasspath
 org.slf4j:slf4j-api:2.0.17=testCompileClasspath,testCompileProtoPath,testRuntimeClasspath
-org.slf4j:slf4j-api:2.0.18=compileClasspath,compileProtoPath
 org.slf4j:slf4j-api:2.0.19=ktlint
+org.slf4j:slf4j-api:2.0.20=compileClasspath,compileProtoPath
 org.testcontainers:testcontainers-database-commons:2.0.4=testCompileProtoPath,testRuntimeClasspath
 org.testcontainers:testcontainers-jdbc:2.0.4=testCompileProtoPath,testRuntimeClasspath
 org.testcontainers:testcontainers-junit-jupiter:2.0.5=testCompileClasspath,testCompileProtoPath,testRuntimeClasspath
