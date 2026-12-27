@@ -9,6 +9,17 @@ group = "net.scrayos"
 version = "2.0.1-SNAPSHOT"
 description = "Xenos Client (Kotlin/Java)"
 
+// raise vulnerable transitive dependencies of the plugins (dokka, kover) to their fixed versions
+buildscript {
+    dependencies {
+        constraints {
+            classpath(libs.jackson.core)
+            classpath(libs.jackson.databind)
+            classpath(libs.freemarker)
+        }
+    }
+}
+
 // hook the plugins for the builds
 plugins {
     alias(libs.plugins.javaLibrary)
@@ -46,6 +57,32 @@ dependencies {
     testImplementation(libs.bundles.testcontainers)
     testImplementation(libs.bundles.log4j)
     testRuntimeOnly(libs.grpc.netty)
+
+    // raise vulnerable transitive dependencies to their fixed versions
+    constraints {
+        // guava comes in through gRPC and is part of what consumers of the client resolve
+        implementation(libs.guava)
+    }
+}
+
+// kotest only needs the kafka client for kafka containers, and it is regularly vulnerable
+configurations.testImplementation {
+    exclude(group = "org.apache.kafka", module = "kafka-clients")
+}
+
+// raise vulnerable transitive dependencies of the build tooling, whose configurations the plugins create lazily
+val toolingConstraints =
+    mapOf(
+        "ktlint" to listOf(libs.logback.core, libs.logback.classic),
+        "kotlinBouncyCastleConfiguration" to
+            listOf(libs.bouncycastle.bcprov, libs.bouncycastle.bcpkix, libs.bouncycastle.bcpg),
+        "dokkaHtmlGeneratorRuntime" to
+            listOf(libs.jackson.core, libs.jackson.databind, libs.freemarker, libs.jsoup),
+    )
+configurations.matching { it.name in toolingConstraints }.configureEach {
+    toolingConstraints.getValue(name).forEach {
+        dependencyConstraints.add(project.dependencies.constraints.create(it.get()))
+    }
 }
 
 // configure the kotlin extension
