@@ -4,12 +4,19 @@ ktlint = "1.8.0"
 junit = "6.1.0"
 kotest = "6.1.11"
 protobuf = "4.35.0"
-protoc-java = "1.81.0"
+protoc-java = "1.86.0"
 protoc-kotlin = "1.5.0"
 kotlin-coroutines = "1.11.0"
 slf4j = "2.0.18"
-log4j = "2.26.0"
+log4j = "2.26.1"
 testcontainers = "2.0.5"
+# transitive dependencies that are only raised through constraints, to leave their vulnerable versions behind
+guava = "33.7.2-android"
+jackson = "2.23.1"
+freemarker = "2.3.35"
+jsoup = "1.23.2"
+logback = "1.6.10"
+bouncycastle = "1.87"
 
 [libraries]
 protobuf-kotlin = { group = "com.google.protobuf", name = "protobuf-kotlin", version.ref = "protobuf" }
@@ -29,6 +36,16 @@ protoc-genJava = { group = "io.grpc", name = "protoc-gen-grpc-java", version.ref
 protoc-genKotlin = { group = "io.grpc", name = "protoc-gen-grpc-kotlin", version.ref = "protoc-kotlin" }
 testcontainers-core = { group = "org.testcontainers", name = "testcontainers", version.ref = "testcontainers" }
 testcontainers-junit = { group = "org.testcontainers", name = "testcontainers-junit-jupiter", version.ref = "testcontainers" }
+guava = { group = "com.google.guava", name = "guava", version.ref = "guava" }
+jackson-core = { group = "com.fasterxml.jackson.core", name = "jackson-core", version.ref = "jackson" }
+jackson-databind = { group = "com.fasterxml.jackson.core", name = "jackson-databind", version.ref = "jackson" }
+freemarker = { group = "org.freemarker", name = "freemarker", version.ref = "freemarker" }
+jsoup = { group = "org.jsoup", name = "jsoup", version.ref = "jsoup" }
+logback-core = { group = "ch.qos.logback", name = "logback-core", version.ref = "logback" }
+logback-classic = { group = "ch.qos.logback", name = "logback-classic", version.ref = "logback" }
+bouncycastle-bcprov = { group = "org.bouncycastle", name = "bcprov-jdk18on", version.ref = "bouncycastle" }
+bouncycastle-bcpkix = { group = "org.bouncycastle", name = "bcpkix-jdk18on", version.ref = "bouncycastle" }
+bouncycastle-bcpg = { group = "org.bouncycastle", name = "bcpg-jdk18on", version.ref = "bouncycastle" }
 
 [bundles]
 kotest = ["kotest-runner", "kotest-testcontainers"]
